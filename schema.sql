@@ -55,3 +55,14 @@ create table transactions (
   foreign key (to_account_id) references accounts(id) on delete cascade,
   foreign key (category_id) references categories(id) on delete set null
 );
+
+
+
+use cw_coding;
+
+insert into categories (user_id, name, type) values
+  (null, 'Salary',   'income'),
+  (null, 'Food',     'expense'),
+  (null, 'Bills',    'expense'),
+  (null, 'Travel',   'expense'),
+  (null, 'Shopping', 'expense');

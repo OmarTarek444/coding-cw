@@ -1,10 +1,22 @@
 const express = require('express');
 const app = express();
+const categoryRoutes = require('./routes/categoryRoutes'); //test edit 1
+
 
 app.use(express.json());
 app.get('/', (req, res) => {
     res.send('Hello World!');
     });
 
+app.use('/api/v1/categories', categoryRoutes); //test edit 2
 
-module.exports = app;
+
+
+//test edit 3 handle error lec6/61
+app.use((err, req, res, next) => {
+    console.error(err.message);
+    res.status(500).json({ error: 'Server Error' });
+  });
+
+
+  module.exports = app;
