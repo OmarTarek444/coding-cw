@@ -27,4 +27,17 @@ async function getCategory(req, res, next) {
   }
 }
 
-module.exports = { getCategories, getCategory };
+async function createCategory(req, res, next) {
+    try {
+        const name = req.body.name.trim();
+        const type = req.body.type;
+        const newId = await categoryModel.createCategory(name, type);
+        const category = await categoryModel.getCategoryById(newId);
+
+        res.status(201).json(category);
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { getCategories, getCategory, createCategory };

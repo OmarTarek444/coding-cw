@@ -10,4 +10,13 @@ async function getCategoryById(id) {
   return rows[0];
 }
 
-module.exports = {getAllCategories, getCategoryById};
+async function createCategory(name, type) {
+    const [result] = await pool.query(
+        'insert into categories (user_id, name, type) values (null, ?, ?)',
+        [name, type]
+    );
+    return result.insertId;
+}
+
+module.exports = {getAllCategories, getCategoryById, createCategory};
+
