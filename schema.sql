@@ -35,3 +35,23 @@ create table categories (
     references users(id)
     on delete cascade
 );
+
+
+use cw_coding;
+
+create table transactions (
+  id               int auto_increment primary key,
+  user_id          int not null,
+  account_id       int not null,
+  category_id      int,
+  to_account_id    int,
+  description      varchar(255) not null,
+  amount           decimal(12,2) not null,
+  type             varchar(10) not null,
+  transaction_date date not null,
+  notes            text,
+  foreign key (user_id) references users(id) on delete cascade,
+  foreign key (account_id) references accounts(id) on delete cascade,
+  foreign key (to_account_id) references accounts(id) on delete cascade,
+  foreign key (category_id) references categories(id) on delete set null
+);
