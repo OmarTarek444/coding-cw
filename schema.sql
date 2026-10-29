@@ -7,3 +7,31 @@ create table users (
   password_hash varchar(255) not null,
   role          varchar(10)  not null default 'user'
 );
+
+
+
+use cw_coding;
+
+create table accounts (
+  id              int auto_increment primary key,
+  user_id         int not null,
+  name            varchar(100) not null,
+  type            varchar(20) not null,
+  opening_balance decimal(12,2) not null default 0,
+  foreign key (user_id)
+    references users(id)
+    on delete cascade
+);
+
+
+use cw_coding;
+
+create table categories (
+  id      int auto_increment primary key,
+  user_id int,
+  name    varchar(50) not null,
+  type    varchar(10) not null,
+  foreign key (user_id)
+    references users(id)
+    on delete cascade
+);
