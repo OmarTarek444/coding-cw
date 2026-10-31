@@ -1,7 +1,7 @@
 const express = require('express');
 const app = express();
 const categoryRoutes = require('./routes/categoryRoutes'); //test edit 1
-
+const accountRoutes = require('./routes/accountRoutes');
 
 app.use(express.json());
 app.get('/', (req, res) => {
@@ -9,7 +9,7 @@ app.get('/', (req, res) => {
     });
 
 app.use('/api/v1/categories', categoryRoutes); //test edit 2
-
+app.use('/api/v1/accounts', accountRoutes);
 
 
 //test edit 3 handle error lec6/61
