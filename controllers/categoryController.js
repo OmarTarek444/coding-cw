@@ -40,4 +40,47 @@ async function createCategory(req, res, next) {
     }
 }
 
-module.exports = { getCategories, getCategory, createCategory };
+
+async function updateCategory(req, res, next) {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ error: 'Invalid category ID' });
+        }
+
+        const name = req.body.name.trim();
+        const type = req.body.type;
+
+        const affectedRows = await categoryModel.updateCategory(id, name, type);
+        if (affectedRows === 0) {
+            return res.status(404).json({ error: 'Category not found' });
+        }
+
+        const category =await categoryModel.getCategoryById(id);
+        res.status(200).json(category);
+    } catch (error) {
+        next(error);
+    }
+}
+
+
+
+async function deleteCategory(req, res, next) {
+    try {
+        const id = Number(req.params.id);
+        if (!Number.isInteger(id) || id <= 0) {
+            return res.status(400).json({ error: 'Invalid category ID' });
+        }
+
+        const affectedRows = await categoryModel.deleteCategory(id);
+        if (affectedRows === 0) {
+            return res.status(404).json({ error: 'Category not found' });
+        }
+
+        res.status(200).json({ message: 'Category deleted successfully' });
+    } catch (error) {
+        next(error);
+    }
+}
+
+module.exports = { getCategories, getCategory, createCategory, updateCategory, deleteCategory };

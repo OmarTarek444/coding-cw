@@ -18,5 +18,22 @@ async function createCategory(name, type) {
     return result.insertId;
 }
 
-module.exports = {getAllCategories, getCategoryById, createCategory};
+async function updateCategory(id, name, type) {
+    const [result] = await pool.query(
+        'update categories set name = ?, type = ? where id = ?',
+        [name, type, id]
+    );
+    return result.affectedRows;
+}
 
+
+async function deleteCategory(id) {
+    const [result] = await pool.query(
+        'delete from categories where id = ?',
+        [id]
+    );
+    return result.affectedRows;
+}
+
+
+module.exports = {getAllCategories, getCategoryById, createCategory, updateCategory, deleteCategory};
