@@ -1,4 +1,4 @@
-function validateAccount(req, res, next) {
+const validateAccount = (req, res, next) => {
     const name = req.body.name;
     const type = req.body.type;
 
@@ -24,6 +24,6 @@ function validateAccount(req, res, next) {
     }
 
     next();
-}
+};
 
 module.exports = validateAccount;
