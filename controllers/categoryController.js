@@ -1,15 +1,15 @@
 const categoryModel = require('../models/categoryModel');
 
-async function getCategories(req, res, next) {
+const getCategories = async (req, res, next) => {
   try {
     const categories = await categoryModel.getAllCategories();
     res.status(200).json(categories);
   } catch (error) {
     next(error);
   }
-}
+};
 
-async function getCategory(req, res, next) {
+const getCategory = async (req, res, next) => {
   try {
     const id = Number(req.params.id);
     if (!Number.isInteger(id) || id <= 0) {
@@ -25,9 +25,9 @@ async function getCategory(req, res, next) {
   } catch (error) {
     next(error);
   }
-}
+};
 
-async function createCategory(req, res, next) {
+const createCategory = async (req, res, next) => {
     try {
         const name = req.body.name.trim();
         const type = req.body.type;
@@ -38,10 +38,10 @@ async function createCategory(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
 
-async function updateCategory(req, res, next) {
+const updateCategory = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -61,11 +61,11 @@ async function updateCategory(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
 
 
-async function deleteCategory(req, res, next) {
+const deleteCategory = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -81,6 +81,6 @@ async function deleteCategory(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
 module.exports = { getCategories, getCategory, createCategory, updateCategory, deleteCategory };

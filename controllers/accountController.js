@@ -1,16 +1,16 @@
 const accountModel = require('../models/accountModel');
 const TEST_USER_ID = 1;
 
-async function getAccounts(req, res, next) {
+const getAccounts = async (req, res, next) => {
     try {
         const accounts = await accountModel.getAllAccounts(TEST_USER_ID);
         res.status(200).json(accounts);
     } catch (error) {
         next(error);
     }
-}
+};
 
-async function getAccount(req, res, next) {
+const getAccount = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -26,9 +26,9 @@ async function getAccount(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
-async function createAccount(req, res, next) {
+const createAccount = async (req, res, next) => {
     try {
         const name = req.body.name.trim();
         const type = req.body.type;
@@ -41,9 +41,9 @@ async function createAccount(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
-async function updateAccount(req, res, next) {
+const updateAccount = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -64,9 +64,9 @@ async function updateAccount(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
-async function deleteAccount(req, res, next) {
+const deleteAccount = async (req, res, next) => {
     try {
         const id = Number(req.params.id);
         if (!Number.isInteger(id) || id <= 0) {
@@ -82,6 +82,6 @@ async function deleteAccount(req, res, next) {
     } catch (error) {
         next(error);
     }
-}
+};
 
 module.exports = { getAccounts, getAccount, createAccount, updateAccount, deleteAccount };

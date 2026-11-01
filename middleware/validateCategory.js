@@ -1,4 +1,4 @@
-function validateCategory(req, res, next) {
+const validateCategory = (req, res, next) => {
     const name = req.body.name;
     const type = req.body.type;
 
@@ -15,6 +15,6 @@ function validateCategory(req, res, next) {
     }
 
     next();
-}
+};
 
 module.exports = validateCategory;
