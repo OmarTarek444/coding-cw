@@ -1,9 +1,20 @@
-const app = require('./server');
+const express = require('express');
+const categoryRoutes = require('./routes/categoryRoutes');
+const accountRoutes = require('./routes/accountRoutes');
+const app = express();
 
-const hostname = '127.0.0.1';
-const port = 3000;
+app.use(express.json());
 
-
-app.listen(port, hostname, () => {
-  console.log(`Server running at http://${hostname}:${port}/`);
+app.get('/', (req, res) => {
+  res.send('Hello World!');
 });
+
+app.use('/api/v1/categories', categoryRoutes);
+app.use('/api/v1/accounts', accountRoutes);
+
+app.use((err, req, res, next) => {
+  console.error(err.message);
+  res.status(500).json({ error: 'Server Error' });
+});
+
+module.exports = { app };
