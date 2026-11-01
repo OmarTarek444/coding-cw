@@ -93,4 +93,17 @@ const login = async (req, res, next) => {
 };
 
 
-    module.exports = { signUp, login };
+
+const logout = async (req, res, next) => {
+    try {
+        res.clearCookie('token', { httpOnly: true, sameSite: 'strict', secure: false });
+
+        await authLogModel.createLog(req.user.id, null, 'logout', 'success', req.ip);
+        return res.status(200).json({ message: 'Logged out successfully' });
+    } catch (error) {
+        next(error);
+    }
+};
+
+
+module.exports = { signUp, login, logout }; 

@@ -3,9 +3,11 @@ const categoryRoutes = require('./routes/categoryRoutes');
 const accountRoutes = require('./routes/accountRoutes');
 const app = express();
 const authRoutes = require('./routes/authRoutes');
+const cookieParser = require('cookie-parser');
 
 
 app.use(express.json());
+app.use(cookieParser());
 
 app.get('/', (req, res) => {
   res.send('Hello World!');
