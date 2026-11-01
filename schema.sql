@@ -66,3 +66,19 @@ insert into categories (user_id, name, type) values
   (null, 'Bills',    'expense'),
   (null, 'Travel',   'expense'),
   (null, 'Shopping', 'expense');
+
+
+  use cw_coding;
+
+create table auth_logs (
+  id         int auto_increment primary key,
+  user_id    int,
+  email      varchar(255),
+  event      varchar(20) not null,
+  status     varchar(10) not null,
+  ip_address varchar(45),
+  created_at datetime not null default current_timestamp,
+  foreign key (user_id)
+    references users(id)
+    on delete set null
+);
