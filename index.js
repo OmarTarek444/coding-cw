@@ -4,7 +4,7 @@ const accountRoutes = require('./routes/accountRoutes');
 const app = express();
 const authRoutes = require('./routes/authRoutes');
 const cookieParser = require('cookie-parser');
-
+const transactionRoutes = require('./routes/transactionRoutes');
 
 app.use(express.json());
 app.use(cookieParser());
@@ -13,6 +13,8 @@ app.use(cookieParser());
 app.use('/api/v1/categories', categoryRoutes);
 app.use('/api/v1/accounts', accountRoutes);
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/transactions', transactionRoutes);
+
 
 app.use((err, req, res, next) => {
   console.error(err.message);
