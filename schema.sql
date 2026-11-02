@@ -12,7 +12,7 @@ create table users (
 
 use cw_coding;
 
-create table accounts (
+create table if not exists accounts  (
   id              int auto_increment primary key,
   user_id         int not null,
   name            varchar(100) not null,
