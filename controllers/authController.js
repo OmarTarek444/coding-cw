@@ -96,7 +96,7 @@ const login = async (req, res, next) => {
 
 const logout = async (req, res, next) => {
     try {
-        res.clearCookie('token', { httpOnly: true, sameSite: 'strict', secure: false });
+        res.cookie('token', '', { httpOnly: true, sameSite: 'strict', secure: false, maxAge: 0 });
 
         await authLogModel.createLog(req.user.id, null, 'logout', 'success', req.ip);
         return res.status(200).json({ message: 'Logged out successfully' });
