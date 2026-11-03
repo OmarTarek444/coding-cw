@@ -40,7 +40,15 @@ const buildTransaction = (body) => {
 
 const getTransactions = async (req, res, next) => {
     try {
-        const transactions = await transactionModel.getAllTransactions(req.user.id);
+        const filters = {
+            type: req.query.type,
+            accountId: req.query.account_id,
+            categoryId: req.query.category_id,
+            from: req.query.from,
+            to: req.query.to
+        };
+
+        const transactions = await transactionModel.getAllTransactions(req.user.id, filters);
         res.status(200).json(transactions);
     } catch (error) {
         next(error);
