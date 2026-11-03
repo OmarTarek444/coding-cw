@@ -6,11 +6,39 @@ const transactionColumns = 'id, user_id, account_id, category_id, to_account_id,
 
 
 
-const getAllTransactions = async (userID) => {
-    const [rows] = await pool.query(
-        'select ' + transactionColumns + ' from transactions where user_id = ? order by transaction_date desc, id desc',
-        [userID]
-    );
+const getAllTransactions = async (userID, filters) => {
+    let sql = 'select ' + transactionColumns + ' from transactions where user_id = ?';
+    const values = [userID];
+
+    if (filters.type !== undefined) {
+        sql = sql + ' and type = ?';
+        values.push(filters.type);
+    }
+
+    if (filters.accountId !== undefined) {
+        sql = sql + ' and (account_id = ? or to_account_id = ?)';
+        values.push(filters.accountId);
+        values.push(filters.accountId);
+    }
+
+    if (filters.categoryId !== undefined) {
+        sql = sql + ' and category_id = ?';
+        values.push(filters.categoryId);
+    }
+
+    if (filters.from !== undefined) {
+        sql = sql + ' and transaction_date >= ?';
+        values.push(filters.from);
+    }
+
+    if (filters.to !== undefined) {
+        sql = sql + ' and transaction_date <= ?';
+        values.push(filters.to);
+    }
+
+    sql = sql + ' order by transaction_date desc, id desc';
+
+    const [rows] = await pool.query(sql, values);
     return rows;
 };
 
