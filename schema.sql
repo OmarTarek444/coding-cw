@@ -113,3 +113,17 @@ create table if not exists request_payments (
   foreign key (request_id) references money_requests(id) on delete cascade,
   foreign key (account_id) references accounts(id) on delete cascade
 );
+
+
+use cw_coding;
+
+create table if not exists budgets (
+  id int auto_increment primary key,
+  user_id int not null,
+  category_id int not null,
+  amount decimal(12,2) not null,
+  start_date date not null,
+  end_date date not null,
+  foreign key (user_id) references users(id) on delete cascade,
+  foreign key (category_id) references categories(id) on delete cascade
+);

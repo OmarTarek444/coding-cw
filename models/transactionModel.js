@@ -87,4 +87,15 @@ const getAccountMovements = async (accountId, userID) => {
     return rows;
 };
 
-module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements };
+
+
+const getCategorySpending = async (userID, categoryId, startDate, endDate) => {
+    const [rows] = await pool.query(
+        'select amount * 100 as amount_cents from transactions ' +
+        'where user_id = ? and type = ? and category_id = ? and transaction_date >= ? and transaction_date <= ?',
+        [userID, 'expense', categoryId, startDate, endDate]
+    );
+    return rows;
+};
+
+module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements, getCategorySpending };
