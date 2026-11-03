@@ -82,3 +82,34 @@ create table auth_logs (
     references users(id)
     on delete set null
 );
+
+
+use cw_coding;
+
+create table if not exists money_requests (
+  id              int auto_increment primary key,
+  from_user_id    int not null,
+  to_user_id      int not null,
+  from_account_id int not null,
+  amount          decimal(12,2) not null,
+  paid            decimal(12,2) not null default 0,
+  reason          varchar(255) not null,
+  category_id     int,
+  due_date        date,
+  status          varchar(10) not null default 'pending',
+  created_at      datetime not null default current_timestamp,
+  foreign key (from_user_id) references users(id) on delete cascade,
+  foreign key (to_user_id) references users(id) on delete cascade,
+  foreign key (from_account_id) references accounts(id) on delete cascade,
+  foreign key (category_id) references categories(id) on delete set null
+);
+
+create table if not exists request_payments (
+  id         int auto_increment primary key,
+  request_id int not null,
+  account_id int not null,
+  amount     decimal(12,2) not null,
+  paid_at    datetime not null default current_timestamp,
+  foreign key (request_id) references money_requests(id) on delete cascade,
+  foreign key (account_id) references accounts(id) on delete cascade
+);
