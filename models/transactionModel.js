@@ -49,4 +49,14 @@ const deleteTransaction = async (id, userID) => {
     return result.affectedRows;
 };
 
-module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction };
+
+const getAccountMovements = async (accountId, userID) => {
+    const [rows] = await pool.query(
+        'select account_id, to_account_id, type, amount * 100 as amount_cents from transactions ' +
+        'where user_id = ? and (account_id = ? or to_account_id = ?)',
+        [userID, accountId, accountId]
+    );
+    return rows;
+};
+
+module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements };

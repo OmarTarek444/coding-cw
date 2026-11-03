@@ -1,8 +1,34 @@
 const accountModel = require('../models/accountModel');
+const transactionModel = require('../models/transactionModel');
+
+const addBalance = async (account, userID) => {
+    const movements = await transactionModel.getAccountMovements(account.id, userID);
+    let balanceCents = Number(account.opening_cents);
+
+    for (let i = 0; i < movements.length; i++) {
+        const amountCents = Number(movements[i].amount_cents);
+
+        if (movements[i].type === 'income') {
+            balanceCents = balanceCents + amountCents;
+        } else if (movements[i].type === 'expense') {
+            balanceCents = balanceCents - amountCents;
+        } else if (movements[i].account_id === account.id) {
+            balanceCents = balanceCents - amountCents;
+        } else {
+            balanceCents = balanceCents + amountCents;
+        }
+    }
+
+    account.balance = balanceCents / 100;
+    return account;
+};
 
 const getAccounts = async (req, res, next) => {
     try {
         const accounts = await accountModel.getAllAccounts(req.user.id);
+        for (let i = 0; i < accounts.length; i++) {
+            await addBalance(accounts[i], req.user.id);
+        }
         res.status(200).json(accounts);
     } catch (error) {
         next(error);
@@ -20,7 +46,7 @@ const getAccount = async (req, res, next) => {
         if (!account) {
             return res.status(404).json({ error: 'Account not found' });
         }
-
+        await addBalance(account, req.user.id);
         res.status(200).json(account);
     } catch (error) {
         next(error);
@@ -36,6 +62,7 @@ const createAccount = async (req, res, next) => {
         const newId = await accountModel.createAccount(req.user.id, name, type, openingBalance);
         const account = await accountModel.getAccountById(newId, req.user.id);
 
+        await addBalance(account, req.user.id);
         res.status(201).json(account);
     } catch (error) {
         next(error);
@@ -59,6 +86,7 @@ const updateAccount = async (req, res, next) => {
         }
 
         const account = await accountModel.getAccountById(id, req.user.id);
+        await addBalance(account, req.user.id);
         res.status(200).json(account);
     } catch (error) {
         next(error);

@@ -2,16 +2,14 @@ const pool = require('./db');
 
 const getAllAccounts = async (userID) => {
     const [rows] = await pool.query(
-        'select id, user_id, name, type, opening_balance from accounts where user_id = ?',
-        [userID]
+        'select id, user_id, name, type, opening_balance, opening_balance * 100 as opening_cents from accounts where user_id = ?',        [userID]
     );
     return rows;
 };
 
 const getAccountById = async (id, userID) => {
     const [rows] = await pool.query(
-        'select id, user_id, name, type, opening_balance from accounts where id = ? and user_id = ?',
-        [id, userID]
+        'select id, user_id, name, type, opening_balance, opening_balance * 100 as opening_cents from accounts where id = ? and user_id = ?',        [id, userID]
     );
     return rows[0];
 };
