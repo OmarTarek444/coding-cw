@@ -127,3 +127,15 @@ create table if not exists budgets (
   foreign key (user_id) references users(id) on delete cascade,
   foreign key (category_id) references categories(id) on delete cascade
 );
+
+
+use cw_coding;
+
+create table if not exists savings_goals (
+  id int auto_increment primary key,
+  user_id int not null,
+  name varchar(100) not null,
+  target_amount decimal(12,2) not null,
+  saved decimal(12,2) not null default 0,
+  foreign key (user_id) references users(id) on delete cascade
+);
