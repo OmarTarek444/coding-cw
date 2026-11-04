@@ -2,9 +2,9 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
 const authLogModel = require('../models/authLogModel');
-const signToken = (id, role) => {
+const signToken = (id, role, expiresIn) => {
     return jwt.sign({ id, role }, process.env.JWT_SECRET, {
-        expiresIn: process.env.JWT_EXPIRES_IN,
+        expiresIn: expiresIn,
     });
 };
 
@@ -69,12 +69,31 @@ const login = async (req, res, next) => {
                 }
 
 
-                const token = signToken(user.id, user.role);
+                let maxAge = 3600000;
+                let expiresIn = process.env.JWT_EXPIRES_IN;
+                if (req.body.remember_me === true) {
+                    maxAge = 604800000;
+                    expiresIn = '7d';
+                }
+
+                const token = signToken(user.id, user.role, expiresIn);
                 res.cookie('token', token, {
                     httpOnly: true,
                     sameSite: 'strict',
                     secure: false,
-                    maxAge: 3600000
+                    maxAge: maxAge
+                });
+
+                let visits = Number(req.cookies.visits);
+                if (!Number.isInteger(visits) || visits < 0) {
+                    visits = 0;
+                }
+                visits = visits + 1;
+                res.cookie('visits', visits, {
+                    httpOnly: true,
+                    sameSite: 'strict',
+                    secure: false,
+                    maxAge: 2592000000
                 });
 
                 await authLogModel.createLog(user.id, cleanEmail, 'login', 'success', req.ip);

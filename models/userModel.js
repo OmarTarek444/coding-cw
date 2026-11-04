@@ -16,4 +16,28 @@ const createUser = async (name, email, passwordHash) => {
     return result.insertId;
 };
 
-module.exports = { getUserByEmail, createUser };
+const getUserById = async (id) => {
+    const [rows] = await pool.query(
+        'select id, name, email, password_hash, role from users where id = ?',
+        [id]
+    );
+    return rows[0];
+};
+
+const updateName = async (id, name) => {
+    const [result] = await pool.query(
+        'update users set name = ? where id = ?',
+        [name, id]
+    );
+    return result.affectedRows;
+};
+
+const updatePassword = async (id, passwordHash) => {
+    const [result] = await pool.query(
+        'update users set password_hash = ? where id = ?',
+        [passwordHash, id]
+    );
+    return result.affectedRows;
+};
+
+module.exports = { getUserByEmail, createUser, getUserById, updateName, updatePassword };
