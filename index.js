@@ -8,6 +8,7 @@ const transactionRoutes = require('./routes/transactionRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 const moneyRequestRoutes = require('./routes/moneyRequestRoutes');
 const budgetRoutes = require('./routes/budgetRoutes');
+const savingsGoalRoutes = require('./routes/savingsGoalRoutes');
 
 app.use(express.json());
 app.use(cookieParser());
@@ -20,6 +21,8 @@ app.use('/api/v1/transactions', transactionRoutes);
 app.use('/api/v1/admin', adminRoutes);
 app.use('/api/v1/money-requests', moneyRequestRoutes);
 app.use('/api/v1/budgets', budgetRoutes);
+app.use('/api/v1/savings-goals', savingsGoalRoutes);
+
 
 app.use((err, req, res, next) => {
   console.error(err.message);
