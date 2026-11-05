@@ -12,7 +12,7 @@ const verifyToken = (req, res, next) => {
             return res.status(401).json({ error: 'Invalid token/expired. Please log in again.' });
         }
 
-        req.user = {id: decoded.id, role: decoded.role};
+        req.user = { id: decoded.id, role: decoded.role };
         next();
     });
 };

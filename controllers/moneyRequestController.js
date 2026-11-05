@@ -98,8 +98,6 @@ const getRequest = async (req, res, next) => {
     }
 };
 
-
-
 const changeStatus = async (req, res, next, newStatus) => {
     try {
         const id = Number(req.params.id);

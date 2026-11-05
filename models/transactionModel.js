@@ -3,9 +3,6 @@ const pool = require('./db');
 const transactionColumns = 'id, user_id, account_id, category_id, to_account_id, description, amount, type, ' +
     "date_format(transaction_date, '%Y-%m-%d') as transaction_date, notes";
 
-
-
-
 const getAllTransactions = async (userID, filters) => {
     let sql = 'select ' + transactionColumns + ' from transactions where user_id = ?';
     const values = [userID];
@@ -77,7 +74,6 @@ const deleteTransaction = async (id, userID) => {
     return result.affectedRows;
 };
 
-
 const getAccountMovements = async (accountId, userID) => {
     const [rows] = await pool.query(
         'select account_id, to_account_id, type, amount * 100 as amount_cents from transactions ' +
@@ -87,8 +83,6 @@ const getAccountMovements = async (accountId, userID) => {
     return rows;
 };
 
-
-
 const getCategorySpending = async (userID, categoryId, startDate, endDate) => {
     const [rows] = await pool.query(
         'select amount * 100 as amount_cents from transactions ' +
@@ -97,7 +91,6 @@ const getCategorySpending = async (userID, categoryId, startDate, endDate) => {
     );
     return rows;
 };
-
 
 const getReportRows = async (userID, from, to) => {
     let sql = "select date_format(t.transaction_date, '%Y-%m') as month, t.type, t.amount * 100 as amount_cents, " +
@@ -121,6 +114,5 @@ const getReportRows = async (userID, from, to) => {
     const [rows] = await pool.query(sql, values);
     return rows;
 };
-
 
 module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements, getCategorySpending, getReportRows };

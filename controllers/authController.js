@@ -2,12 +2,12 @@ const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const userModel = require('../models/userModel');
 const authLogModel = require('../models/authLogModel');
+
 const signToken = (id, role, expiresIn) => {
     return jwt.sign({ id, role }, process.env.JWT_SECRET, {
         expiresIn: expiresIn,
     });
 };
-
 
 const signUp = async (req, res, next) => {
     try {
@@ -31,6 +31,9 @@ const signUp = async (req, res, next) => {
                 await authLogModel.createLog(newId, email, 'signup', 'success', req.ip);
                 return res.status(201).json({ message: 'User created successfully', userId: newId });
             } catch (error) {
+                if (error.code === 'ER_DUP_ENTRY') {
+                    return res.status(400).json({ error: 'Email already exists' });
+                }
                 next(error);
             }
         });
@@ -41,21 +44,15 @@ const signUp = async (req, res, next) => {
 
 const login = async (req, res, next) => {
     try {
-        const email = req.body.email;
+        const cleanEmail = req.body.email;
         const password = req.body.password;
 
-        if (typeof email !== 'string' || typeof password !== 'string' || email.trim() === '' || password === '') {
-            return res.status(400).json({ error: 'Please provide email and password' });
-        }
-
-        const cleanEmail = email.trim().toLowerCase();
         const user = await userModel.getUserByEmail(cleanEmail);
 
         if (!user) {
             await authLogModel.createLog(null, cleanEmail, 'login', 'failure', req.ip);
             return res.status(401).json({ error: 'Invalid credentials' });
         }
-
 
         bcrypt.compare(password, user.password_hash, async (err, isMatch) => {
             if (err) {
@@ -67,7 +64,6 @@ const login = async (req, res, next) => {
                     await authLogModel.createLog(user.id, cleanEmail, 'login', 'failure', req.ip);
                     return res.status(401).json({ error: 'Invalid credentials' });
                 }
-
 
                 let maxAge = 3600000;
                 let expiresIn = process.env.JWT_EXPIRES_IN;
@@ -108,10 +104,7 @@ const login = async (req, res, next) => {
     } catch (error) {
         next(error);
     }
-
 };
-
-
 
 const logout = async (req, res, next) => {
     try {
@@ -124,5 +117,4 @@ const logout = async (req, res, next) => {
     }
 };
 
-
-module.exports = { signUp, login, logout }; 
+module.exports = { signUp, login, logout };

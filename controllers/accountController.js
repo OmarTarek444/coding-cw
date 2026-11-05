@@ -100,11 +100,17 @@ const deleteAccount = async (req, res, next) => {
             return res.status(400).json({ error: 'Invalid account ID' });
         }
 
-        const affectedRows = await accountModel.deleteAccount(id, req.user.id);
-        if (affectedRows === 0) {
+        const account = await accountModel.getAccountById(id, req.user.id);
+        if (!account) {
             return res.status(404).json({ error: 'Account not found' });
         }
 
+        const links = await accountModel.countAccountLinks(id);
+        if (links > 0) {
+            return res.status(400).json({ error: 'This account is used in transfers or money requests, so it cannot be deleted' });
+        }
+
+        await accountModel.deleteAccount(id, req.user.id);
         res.status(200).json({ message: 'Account deleted successfully' });
     } catch (error) {
         next(error);

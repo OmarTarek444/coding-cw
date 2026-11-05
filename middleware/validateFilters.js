@@ -24,6 +24,10 @@ const validateFilters = (req, res, next) => {
         return res.status(400).json({ error: 'to must be a date like 2026-11-30' });
     }
 
+    if (from !== undefined && to !== undefined && to < from) {
+        return res.status(400).json({ error: 'to cannot be before from' });
+    }
+
     next();
 };
 
