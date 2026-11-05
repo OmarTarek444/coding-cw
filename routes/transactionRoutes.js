@@ -1,10 +1,10 @@
 const express = require('express');
 const verifyToken = require('../middleware/verifyToken');
 const validateTransaction = require('../middleware/validateTransaction');
-const transactionController = require('../controllers/transactionController');
-const router = express.Router();
 const validateFilters = require('../middleware/validateFilters');
+const transactionController = require('../controllers/transactionController');
 
+const router = express.Router();
 
 router.use(verifyToken);
 

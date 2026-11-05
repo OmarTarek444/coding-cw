@@ -1,13 +1,13 @@
 const pool = require('./db');
 
 const getAllCategories = async () => {
-  const [rows] = await pool.query('select id, user_id, name, type from categories');
-  return rows;
+    const [rows] = await pool.query('select id, user_id, name, type from categories');
+    return rows;
 };
 
 const getCategoryById = async (id) => {
-  const [rows] = await pool.query('select id, user_id, name, type from categories where id = ?', [id]);
-  return rows[0];
+    const [rows] = await pool.query('select id, user_id, name, type from categories where id = ?', [id]);
+    return rows[0];
 };
 
 const createCategory = async (name, type) => {
@@ -26,7 +26,6 @@ const updateCategory = async (id, name, type) => {
     return result.affectedRows;
 };
 
-
 const deleteCategory = async (id) => {
     const [result] = await pool.query(
         'delete from categories where id = ?',
@@ -35,5 +34,4 @@ const deleteCategory = async (id) => {
     return result.affectedRows;
 };
 
-
-module.exports = {getAllCategories, getCategoryById, createCategory, updateCategory, deleteCategory};
+module.exports = { getAllCategories, getCategoryById, createCategory, updateCategory, deleteCategory };

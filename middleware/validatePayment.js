@@ -6,6 +6,10 @@ const validatePayment = (req, res, next) => {
         return res.status(400).json({ error: 'amount must be a number greater than 0' });
     }
 
+    if (amount > 9999999999.99) {
+        return res.status(400).json({ error: 'amount must be 9999999999.99 or less' });
+    }
+
     if (!Number.isInteger(accountId) || accountId <= 0) {
         return res.status(400).json({ error: 'account_id must be a positive whole number' });
     }

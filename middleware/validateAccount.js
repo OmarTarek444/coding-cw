@@ -23,6 +23,10 @@ const validateAccount = (req, res, next) => {
         return res.status(400).json({ error: 'opening_balance must be a number' });
     }
 
+    if (openingBalance > 9999999999.99 || openingBalance < -9999999999.99) {
+        return res.status(400).json({ error: 'opening_balance must be between -9999999999.99 and 9999999999.99' });
+    }
+
     next();
 };
 

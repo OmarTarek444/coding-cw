@@ -12,6 +12,10 @@ const validateBudget = (req, res, next) => {
         return res.status(400).json({ error: 'amount must be a number greater than 0' });
     }
 
+    if (amount > 9999999999.99) {
+        return res.status(400).json({ error: 'amount must be 9999999999.99 or less' });
+    }
+
     if (typeof startDate !== 'string' || startDate.length !== 10) {
         return res.status(400).json({ error: 'start_date must be written as YYYY-MM-DD' });
     }

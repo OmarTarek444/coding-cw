@@ -17,6 +17,10 @@ const validateTransaction = (req, res, next) => {
         return res.status(400).json({ error: 'amount must be a number greater than 0' });
     }
 
+    if (amount > 9999999999.99) {
+        return res.status(400).json({ error: 'amount must be 9999999999.99 or less' });
+    }
+
     if (type !== 'income' && type !== 'expense' && type !== 'transfer') {
         return res.status(400).json({ error: 'type must be "income", "expense" or "transfer"' });
     }
@@ -42,13 +46,16 @@ const validateTransaction = (req, res, next) => {
     const categoryId = req.body.category_id;
     const toAccountId = req.body.to_account_id;
 
-
     if (categoryId !== null && (!Number.isInteger(categoryId) || categoryId <= 0)) {
         return res.status(400).json({ error: 'category_id must be a positive whole number' });
     }
 
     if (req.body.notes !== null && typeof req.body.notes !== 'string') {
         return res.status(400).json({ error: 'notes must be text' });
+    }
+
+    if (req.body.notes !== null && req.body.notes.length > 1000) {
+        return res.status(400).json({ error: 'notes must be 1000 characters or less' });
     }
 
     if (type === 'transfer') {

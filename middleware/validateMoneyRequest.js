@@ -10,8 +10,16 @@ const validateMoneyRequest = (req, res, next) => {
         return res.status(400).json({ error: 'to_email must be a valid email' });
     }
 
+    if (email.trim().length > 255) {
+        return res.status(400).json({ error: 'to_email must be 255 characters or less' });
+    }
+
     if (typeof amount !== 'number' || !Number.isFinite(amount) || amount <= 0) {
         return res.status(400).json({ error: 'amount must be a number greater than 0' });
+    }
+
+    if (amount > 9999999999.99) {
+        return res.status(400).json({ error: 'amount must be 9999999999.99 or less' });
     }
 
     if (typeof reason !== 'string' || reason.trim() === '') {

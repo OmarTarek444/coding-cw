@@ -1,6 +1,7 @@
+create database if not exists cw_coding;
 use cw_coding;
 
-create table users (
+create table if not exists users (
   id            int auto_increment primary key,
   name          varchar(100) not null,
   email         varchar(255) not null unique,
@@ -8,38 +9,24 @@ create table users (
   role          varchar(10)  not null default 'user'
 );
 
-
-
-use cw_coding;
-
-create table if not exists accounts  (
+create table if not exists accounts (
   id              int auto_increment primary key,
   user_id         int not null,
   name            varchar(100) not null,
   type            varchar(20) not null,
   opening_balance decimal(12,2) not null default 0,
-  foreign key (user_id)
-    references users(id)
-    on delete cascade
+  foreign key (user_id) references users(id) on delete cascade
 );
 
-
-use cw_coding;
-
-create table categories (
+create table if not exists categories (
   id      int auto_increment primary key,
   user_id int,
   name    varchar(50) not null,
   type    varchar(10) not null,
-  foreign key (user_id)
-    references users(id)
-    on delete cascade
+  foreign key (user_id) references users(id) on delete cascade
 );
 
-
-use cw_coding;
-
-create table transactions (
+create table if not exists transactions (
   id               int auto_increment primary key,
   user_id          int not null,
   account_id       int not null,
@@ -56,21 +43,7 @@ create table transactions (
   foreign key (category_id) references categories(id) on delete set null
 );
 
-
-
-use cw_coding;
-
-insert into categories (user_id, name, type) values
-  (null, 'Salary',   'income'),
-  (null, 'Food',     'expense'),
-  (null, 'Bills',    'expense'),
-  (null, 'Travel',   'expense'),
-  (null, 'Shopping', 'expense');
-
-
-  use cw_coding;
-
-create table auth_logs (
+create table if not exists auth_logs (
   id         int auto_increment primary key,
   user_id    int,
   email      varchar(255),
@@ -78,13 +51,8 @@ create table auth_logs (
   status     varchar(10) not null,
   ip_address varchar(45),
   created_at datetime not null default current_timestamp,
-  foreign key (user_id)
-    references users(id)
-    on delete set null
+  foreign key (user_id) references users(id) on delete set null
 );
-
-
-use cw_coding;
 
 create table if not exists money_requests (
   id              int auto_increment primary key,
@@ -114,28 +82,29 @@ create table if not exists request_payments (
   foreign key (account_id) references accounts(id) on delete cascade
 );
 
-
-use cw_coding;
-
 create table if not exists budgets (
-  id int auto_increment primary key,
-  user_id int not null,
+  id          int auto_increment primary key,
+  user_id     int not null,
   category_id int not null,
-  amount decimal(12,2) not null,
-  start_date date not null,
-  end_date date not null,
+  amount      decimal(12,2) not null,
+  start_date  date not null,
+  end_date    date not null,
   foreign key (user_id) references users(id) on delete cascade,
   foreign key (category_id) references categories(id) on delete cascade
 );
 
-
-use cw_coding;
-
 create table if not exists savings_goals (
-  id int auto_increment primary key,
-  user_id int not null,
-  name varchar(100) not null,
+  id            int auto_increment primary key,
+  user_id       int not null,
+  name          varchar(100) not null,
   target_amount decimal(12,2) not null,
-  saved decimal(12,2) not null default 0,
+  saved         decimal(12,2) not null default 0,
   foreign key (user_id) references users(id) on delete cascade
 );
+
+insert into categories (user_id, name, type) values
+  (null, 'Salary',   'income'),
+  (null, 'Food',     'expense'),
+  (null, 'Bills',    'expense'),
+  (null, 'Travel',   'expense'),
+  (null, 'Shopping', 'expense');

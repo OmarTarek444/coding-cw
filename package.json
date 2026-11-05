@@ -1,9 +1,10 @@
 {
   "name": "coding-cw",
   "version": "1.0.0",
-  "description": "",
+  "description": "Glassy Dashboard: an EGP personal finance web app (KH5041CMD coursework)",
   "main": "index.js",
   "scripts": {
+    "start": "node --env-file=.env server.js",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
   "keywords": [],
