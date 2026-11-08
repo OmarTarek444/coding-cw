@@ -18,7 +18,7 @@ const signUp = async (req, res, next) => {
         const existingUser = await userModel.getUserByEmail(email);
         if (existingUser) {
             await authLogModel.createLog(null, email, 'signup', 'failure', req.ip);
-            return res.status(400).json({ error: 'Email already exists' });
+            return res.status(409).json({ error: 'Email already exists' });
         }
 
         bcrypt.hash(password, 10, async (err, hashedPassword) => {
@@ -32,7 +32,7 @@ const signUp = async (req, res, next) => {
                 return res.status(201).json({ message: 'User created successfully', userId: newId });
             } catch (error) {
                 if (error.code === 'ER_DUP_ENTRY') {
-                    return res.status(400).json({ error: 'Email already exists' });
+                    return res.status(409).json({ error: 'Email already exists' });
                 }
                 next(error);
             }
@@ -65,10 +65,10 @@ const login = async (req, res, next) => {
                     return res.status(401).json({ error: 'Invalid credentials' });
                 }
 
-                let maxAge = 3600000;
+                let maxAge = 60 * 60 * 1000;
                 let expiresIn = process.env.JWT_EXPIRES_IN;
                 if (req.body.remember_me === true) {
-                    maxAge = 604800000;
+                    maxAge = 7 * 24 * 60 * 60 * 1000;
                     expiresIn = '7d';
                 }
 
@@ -89,7 +89,7 @@ const login = async (req, res, next) => {
                     httpOnly: true,
                     sameSite: 'strict',
                     secure: false,
-                    maxAge: 2592000000
+                    maxAge: 30 * 24 * 60 * 60 * 1000
                 });
 
                 await authLogModel.createLog(user.id, cleanEmail, 'login', 'success', req.ip);
@@ -108,7 +108,7 @@ const login = async (req, res, next) => {
 
 const logout = async (req, res, next) => {
     try {
-        res.cookie('token', '', { httpOnly: true, sameSite: 'strict', secure: false, maxAge: 0 });
+        res.clearCookie('token');
 
         await authLogModel.createLog(req.user.id, null, 'logout', 'success', req.ip);
         return res.status(200).json({ message: 'Logged out successfully' });

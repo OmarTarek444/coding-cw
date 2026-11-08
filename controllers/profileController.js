@@ -6,7 +6,7 @@ const preferenceCookie = {
     httpOnly: true,
     sameSite: 'strict',
     secure: false,
-    maxAge: 2592000000
+    maxAge: 30 * 24 * 60 * 60 * 1000
 };
 
 const getProfile = async (req, res, next) => {

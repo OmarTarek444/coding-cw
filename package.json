@@ -1,7 +1,7 @@
 {
   "name": "coding-cw",
   "version": "1.0.0",
-  "description": "Glassy Dashboard: an EGP personal finance web app (KH5041CMD coursework)",
+  "description": "E7sebha: an EGP personal finance web app (KH5041CMD coursework)",
   "main": "index.js",
   "scripts": {
     "start": "node --env-file=.env server.js",
