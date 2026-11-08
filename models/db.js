@@ -109,6 +109,59 @@ const createSavingsGoalsTable = `create table if not exists savings_goals (
     foreign key (user_id) references users(id) on delete cascade
 )`;
 
+const createSellerRequestsTable = `create table if not exists seller_requests (
+    id         int auto_increment primary key,
+    user_id    int not null,
+    status     varchar(10) not null default 'pending',
+    created_at datetime not null default current_timestamp,
+    foreign key (user_id) references users(id) on delete cascade
+)`;
+
+const createPaymentPlansTable = `create table if not exists payment_plans (
+    id     int auto_increment primary key,
+    name   varchar(50) not null,
+    months int not null,
+    status varchar(10) not null default 'active'
+)`;
+
+const createListingsTable = `create table if not exists listings (
+    id                int auto_increment primary key,
+    seller_id         int not null,
+    seller_account_id int not null,
+    title             varchar(100) not null,
+    description       text,
+    price             decimal(12,2) not null,
+    status            varchar(10) not null default 'available',
+    created_at        datetime not null default current_timestamp,
+    foreign key (seller_id) references users(id) on delete cascade,
+    foreign key (seller_account_id) references accounts(id) on delete cascade
+)`;
+
+const createListingPlansTable = `create table if not exists listing_plans (
+    listing_id int not null,
+    plan_id    int not null,
+    primary key (listing_id, plan_id),
+    foreign key (listing_id) references listings(id) on delete cascade,
+    foreign key (plan_id) references payment_plans(id)
+)`;
+
+const createPurchasesTable = `create table if not exists purchases (
+    id               int auto_increment primary key,
+    listing_id       int not null unique,
+    buyer_id         int not null,
+    buyer_account_id int not null,
+    plan_id          int not null,
+    total            decimal(12,2) not null,
+    months           int not null,
+    payments_made    int not null default 0,
+    status           varchar(10) not null default 'active',
+    created_at       datetime not null default current_timestamp,
+    foreign key (listing_id) references listings(id),
+    foreign key (buyer_id) references users(id) on delete cascade,
+    foreign key (buyer_account_id) references accounts(id) on delete cascade,
+    foreign key (plan_id) references payment_plans(id)
+)`;
+
 const countDefaultCategories = 'select count(*) as total from categories where user_id is null';
 
 const insertDefaultCategories = `insert into categories (user_id, name, type) values
@@ -129,6 +182,11 @@ module.exports = {
     createRequestPaymentsTable,
     createBudgetsTable,
     createSavingsGoalsTable,
+    createSellerRequestsTable,
+    createPaymentPlansTable,
+    createListingsTable,
+    createListingPlansTable,
+    createPurchasesTable,
     countDefaultCategories,
     insertDefaultCategories
 };
