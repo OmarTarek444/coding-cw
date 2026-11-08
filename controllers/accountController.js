@@ -107,7 +107,7 @@ const deleteAccount = async (req, res, next) => {
 
         const links = await accountModel.countAccountLinks(id);
         if (links > 0) {
-            return res.status(409).json({ error: 'This account is used in transfers or money requests, so it cannot be deleted' });
+            return res.status(409).json({ error: 'This account is used in transfers, money requests or the marketplace, so it cannot be deleted' });
         }
 
         await accountModel.deleteAccount(id, req.user.id);

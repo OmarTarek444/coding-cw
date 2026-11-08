@@ -53,7 +53,19 @@ const countAccountLinks = async (id) => {
         'select count(*) as total from transactions where type = ? and (account_id = ? or to_account_id = ?)',
         ['transfer', id, id]
     );
-    return requests[0].total + payments[0].total + transfers[0].total;
+
+    const [listings] = await pool.query(
+        'select count(*) as total from listings where seller_account_id = ?',
+        [id]
+    );
+    const [purchases] = await pool.query(
+        'select count(*) as total from purchases where buyer_account_id = ?',
+        [id]
+    );
+
+       return requests[0].total + payments[0].total + transfers[0].total + listings[0].total + purchases[0].total;
+
+
 };
 
 module.exports = { getAllAccounts, getAccountById, createAccount, updateAccount, deleteAccount, countAccountLinks };

@@ -5,6 +5,7 @@ const adminController = require('../controllers/adminController');
 const sellerRequestController = require('../controllers/sellerRequestController');
 const paymentPlanController = require('../controllers/paymentPlanController');
 const validatePlan = require('../middleware/validatePlan');
+const listingController = require('../controllers/listingController');
 
 const router = express.Router();
 
@@ -23,5 +24,6 @@ router.post('/payment-plans', validatePlan, paymentPlanController.createPlan);
 router.put('/payment-plans/:id', validatePlan, paymentPlanController.updatePlan);
 router.put('/payment-plans/:id/activate', paymentPlanController.activatePlan);
 router.put('/payment-plans/:id/deactivate', paymentPlanController.deactivatePlan);
+router.put('/listings/:id/remove', listingController.removeListing);
 
 module.exports = router;
