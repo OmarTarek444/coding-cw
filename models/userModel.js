@@ -40,4 +40,12 @@ const updatePassword = async (id, passwordHash) => {
     return result.affectedRows;
 };
 
-module.exports = { getUserByEmail, createUser, getUserById, updateName, updatePassword };
+const updateRole = async (id, role) => {
+    const [result] = await pool.query(
+        'update users set role = ? where id = ?',
+        [role, id]
+    );
+    return result.affectedRows;
+};
+
+module.exports = { getUserByEmail, createUser, getUserById, updateName, updatePassword, updateRole };
