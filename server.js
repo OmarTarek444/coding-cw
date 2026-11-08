@@ -12,7 +12,12 @@ const tables = [
     db.createMoneyRequestsTable,
     db.createRequestPaymentsTable,
     db.createBudgetsTable,
-    db.createSavingsGoalsTable
+    db.createSavingsGoalsTable,
+    db.createSellerRequestsTable,
+    db.createPaymentPlansTable,
+    db.createListingsTable,
+    db.createListingPlansTable,
+    db.createPurchasesTable
 ];
 
 const startServer = async () => {
