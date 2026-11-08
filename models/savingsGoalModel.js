@@ -1,4 +1,4 @@
-const pool = require('./db');
+const { pool } = require('./db');
 
 const goalColumns = 'select id, user_id, name, target_amount, saved, target_amount - saved as remaining from savings_goals ';
 

@@ -1,4 +1,4 @@
-const pool = require('./db');
+const { pool } = require('./db');
 
 const budgetColumns =
     'select b.id, b.user_id, b.category_id, c.name as category_name, b.amount, b.amount * 100 as amount_cents, ' +

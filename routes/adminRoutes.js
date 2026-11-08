@@ -1,12 +1,12 @@
 const express = require('express');
 const verifyToken = require('../middleware/verifyToken');
-const verifyAdmin = require('../middleware/verifyAdmin');
+const requireRole = require('../middleware/requireRole');
 const adminController = require('../controllers/adminController');
 
 const router = express.Router();
 
 router.use(verifyToken);
-router.use(verifyAdmin);
+router.use(requireRole('admin'));
 
 router.get('/users', adminController.getUsers);
 router.delete('/users/:id', adminController.deleteUser);

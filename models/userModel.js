@@ -1,4 +1,4 @@
-const pool = require('./db');
+const { pool } = require('./db');
 
 const getUserByEmail = async (email) => {
     const [rows] = await pool.query(

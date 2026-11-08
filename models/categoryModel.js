@@ -1,4 +1,4 @@
-const pool = require('./db');
+const { pool } = require('./db');
 
 const getAllCategories = async () => {
     const [rows] = await pool.query('select id, user_id, name, type from categories');
