@@ -117,4 +117,4 @@ const deleteAccount = async (req, res, next) => {
     }
 };
 
-module.exports = { getAccounts, getAccount, createAccount, updateAccount, deleteAccount };
+module.exports = { getAccounts, getAccount, createAccount, updateAccount, deleteAccount, addBalance };

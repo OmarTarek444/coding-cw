@@ -14,6 +14,7 @@ const reportRoutes = require('./routes/reportRoutes');
 const sellerRequestRoutes = require('./routes/sellerRequestRoutes');
 const paymentPlanRoutes = require('./routes/paymentPlanRoutes');
 const listingRoutes = require('./routes/listingRoutes');
+const purchaseRoutes = require('./routes/purchaseRoutes');
 const adminRoutes = require('./routes/adminRoutes');
 
 const app = express();
@@ -35,6 +36,7 @@ app.use('/api/v1/reports', reportRoutes);
 app.use('/api/v1/seller-requests', sellerRequestRoutes);
 app.use('/api/v1/payment-plans', paymentPlanRoutes);
 app.use('/api/v1/listings', listingRoutes);
+app.use('/api/v1/purchases', purchaseRoutes);
 app.use('/api/v1/admin', adminRoutes);
 
 app.use((err, req, res, next) => {
