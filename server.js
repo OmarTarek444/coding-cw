@@ -11,7 +11,6 @@ const tables = [
     db.createAuthLogsTable,
     db.createMoneyRequestsTable,
     db.createRequestPaymentsTable,
-    db.createBudgetsTable,
     db.createSavingsGoalsTable,
     db.createSellerRequestsTable,
     db.createPaymentPlansTable,

@@ -31,9 +31,6 @@ const signUp = async (req, res, next) => {
                 await authLogModel.createLog(newId, email, 'signup', 'success', req.ip);
                 return res.status(201).json({ message: 'User created successfully', userId: newId });
             } catch (error) {
-                if (error.code === 'ER_DUP_ENTRY') {
-                    return res.status(409).json({ error: 'Email already exists' });
-                }
                 next(error);
             }
         });

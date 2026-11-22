@@ -83,36 +83,22 @@ const getAccountMovements = async (accountId, userID) => {
     return rows;
 };
 
-const getCategorySpending = async (userID, categoryId, startDate, endDate) => {
-    const [rows] = await pool.query(
-        'select amount * 100 as amount_cents from transactions ' +
-        'where user_id = ? and type = ? and category_id = ? and transaction_date >= ? and transaction_date <= ?',
-        [userID, 'expense', categoryId, startDate, endDate]
-    );
-    return rows;
-};
-
-const getReportRows = async (userID, from, to) => {
-    let sql = "select date_format(t.transaction_date, '%Y-%m') as month, t.type, t.amount * 100 as amount_cents, " +
-        'c.name as category_name from transactions as t ' +
-        'left join categories as c on c.id = t.category_id ' +
-        'where t.user_id = ? and (t.type = ? or t.type = ?)';
-    const values = [userID, 'income', 'expense'];
+const getExpenseRows = async (userID, from, to) => {
+    let sql = 'select amount * 100 as amount_cents from transactions where user_id = ? and type = ?';
+    const values = [userID, 'expense'];
 
     if (from !== undefined) {
-        sql = sql + ' and t.transaction_date >= ?';
+        sql = sql + ' and transaction_date >= ?';
         values.push(from);
     }
 
     if (to !== undefined) {
-        sql = sql + ' and t.transaction_date <= ?';
+        sql = sql + ' and transaction_date <= ?';
         values.push(to);
     }
-
-    sql = sql + ' order by t.transaction_date';
 
     const [rows] = await pool.query(sql, values);
     return rows;
 };
 
-module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements, getCategorySpending, getReportRows };
+module.exports = { getAllTransactions, getTransactionById, createTransaction, updateTransaction, deleteTransaction, getAccountMovements, getExpenseRows };

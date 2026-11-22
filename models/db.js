@@ -89,17 +89,6 @@ const createRequestPaymentsTable = `create table if not exists request_payments 
     foreign key (account_id) references accounts(id) on delete cascade
 )`;
 
-const createBudgetsTable = `create table if not exists budgets (
-    id          int auto_increment primary key,
-    user_id     int not null,
-    category_id int not null,
-    amount      decimal(12,2) not null,
-    start_date  date not null,
-    end_date    date not null,
-    foreign key (user_id) references users(id) on delete cascade,
-    foreign key (category_id) references categories(id) on delete cascade
-)`;
-
 const createSavingsGoalsTable = `create table if not exists savings_goals (
     id            int auto_increment primary key,
     user_id       int not null,
@@ -180,7 +169,6 @@ module.exports = {
     createAuthLogsTable,
     createMoneyRequestsTable,
     createRequestPaymentsTable,
-    createBudgetsTable,
     createSavingsGoalsTable,
     createSellerRequestsTable,
     createPaymentPlansTable,
