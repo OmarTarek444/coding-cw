@@ -2,7 +2,6 @@ const purchaseModel = require('../models/purchaseModel');
 const listingModel = require('../models/listingModel');
 const accountModel = require('../models/accountModel');
 const transactionModel = require('../models/transactionModel');
-const accountController = require('./accountController');
 
 const splitPrice = (totalCents, months) => {
     const remainder = totalCents % months;
@@ -64,34 +63,6 @@ const checkPurchase = async (body, userID) => {
     return { listing: listing, plan: plan, account: account };
 };
 
-const checkAfford = async (req, res, next) => {
-    try {
-        const result = await checkPurchase(req.body, req.user.id);
-        if (result.error) {
-            return res.status(result.status).json({ error: result.error });
-        }
-
-        await accountController.addBalance(result.account, req.user.id);
-        const split = splitPrice(Number(result.listing.price_cents), result.plan.months);
-        const monthly = split.monthlyCents / 100;
-        const price = Number(result.listing.price);
-
-        res.status(200).json({
-            listing_id: result.listing.id,
-            title: result.listing.title,
-            plan_name: result.plan.name,
-            months: result.plan.months,
-            price: price,
-            monthly_amount: monthly,
-            last_payment: split.lastCents / 100,
-            account_balance: result.account.balance,
-            can_afford_monthly: result.account.balance >= monthly,
-            can_afford_full: result.account.balance >= price
-        });
-    } catch (error) {
-        next(error);
-    }
-};
 
 const createPurchase = async (req, res, next) => {
     try {
@@ -112,9 +83,6 @@ const createPurchase = async (req, res, next) => {
         const purchase = await purchaseModel.getPurchaseById(newId);
         res.status(201).json(addDetails(purchase));
     } catch (error) {
-        if (error.code === 'ER_DUP_ENTRY') {
-            return res.status(409).json({ error: 'This item has already been sold' });
-        }
         next(error);
     }
 };
@@ -221,4 +189,4 @@ const payPurchase = async (req, res, next) => {
     }
 };
 
-module.exports = { checkAfford, createPurchase, getPurchases, getSales, getPurchase, payPurchase };
+module.exports = { createPurchase, getPurchases, getSales, getPurchase, payPurchase };

@@ -11,7 +11,6 @@ router.use(verifyToken);
 
 router.get('/', purchaseController.getPurchases);
 router.get('/sales', requireRole('seller'), purchaseController.getSales);
-router.post('/check', validatePurchase, purchaseController.checkAfford);
 router.get('/:id', purchaseController.getPurchase);
 router.post('/', validatePurchase, purchaseController.createPurchase);
 router.post('/:id/payments', validatePurchasePayment, purchaseController.payPurchase);

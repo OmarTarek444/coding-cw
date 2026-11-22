@@ -4,8 +4,7 @@ const requestColumns =
     'select r.id, r.from_user_id, f.name as from_name, r.to_user_id, t.name as to_name, ' +
     'r.from_account_id, r.amount, r.paid, r.amount - r.paid as remaining, ' +
     '(r.amount - r.paid) * 100 as remaining_cents, r.reason, r.category_id, ' +
-    "date_format(r.due_date, '%Y-%m-%d') as due_date, r.status, r.created_at, " +
-    'r.due_date < curdate() as is_overdue ' +
+    "date_format(r.due_date, '%Y-%m-%d') as due_date, r.status, r.created_at " +
     'from money_requests as r ' +
     'join users as f on f.id = r.from_user_id ' +
     'join users as t on t.id = r.to_user_id ';

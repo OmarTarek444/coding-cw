@@ -6,7 +6,6 @@ const transactionModel = require('../models/transactionModel');
 
 const addDetails = async (request) => {
     request.payments = await moneyRequestModel.getPayments(request.id);
-    request.is_overdue = request.is_overdue === 1 && (request.status === 'pending' || request.status === 'accepted');
     return request;
 };
 
