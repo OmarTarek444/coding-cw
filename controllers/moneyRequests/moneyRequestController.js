@@ -1,8 +1,8 @@
-const moneyRequestModel = require('../models/moneyRequestModel');
-const userModel = require('../models/userModel');
-const accountModel = require('../models/accountModel');
-const categoryModel = require('../models/categoryModel');
-const transactionModel = require('../models/transactionModel');
+const moneyRequestModel = require('../../models/moneyRequests/moneyRequestModel');
+const userModel = require('../../models/auth/userModel');
+const accountModel = require('../../models/finance/accountModel');
+const categoryModel = require('../../models/finance/categoryModel');
+const transactionModel = require('../../models/finance/transactionModel');
 
 const addDetails = async (request) => {
     request.payments = await moneyRequestModel.getPayments(request.id);

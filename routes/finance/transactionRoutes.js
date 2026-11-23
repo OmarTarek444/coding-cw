@@ -1,8 +1,8 @@
 const express = require('express');
-const verifyToken = require('../middleware/verifyToken');
-const validateTransaction = require('../middleware/validateTransaction');
-const validateFilters = require('../middleware/validateFilters');
-const transactionController = require('../controllers/transactionController');
+const verifyToken = require('../../middleware/auth/verifyToken');
+const validateTransaction = require('../../middleware/finance/validateTransaction');
+const validateFilters = require('../../middleware/finance/validateFilters');
+const transactionController = require('../../controllers/finance/transactionController');
 
 const router = express.Router();
 

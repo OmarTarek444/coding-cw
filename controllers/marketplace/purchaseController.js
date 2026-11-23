@@ -1,7 +1,7 @@
-const purchaseModel = require('../models/purchaseModel');
-const listingModel = require('../models/listingModel');
-const accountModel = require('../models/accountModel');
-const transactionModel = require('../models/transactionModel');
+const purchaseModel = require('../../models/marketplace/purchaseModel');
+const listingModel = require('../../models/marketplace/listingModel');
+const accountModel = require('../../models/finance/accountModel');
+const transactionModel = require('../../models/finance/transactionModel');
 
 const splitPrice = (totalCents, months) => {
     const remainder = totalCents % months;

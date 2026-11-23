@@ -1,6 +1,6 @@
 const express = require('express');
-const verifyToken = require('../middleware/verifyToken');
-const paymentPlanController = require('../controllers/paymentPlanController');
+const verifyToken = require('../../middleware/auth/verifyToken');
+const paymentPlanController = require('../../controllers/marketplace/paymentPlanController');
 
 const router = express.Router();
 

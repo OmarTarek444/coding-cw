@@ -1,4 +1,4 @@
-const categoryModel = require('../models/categoryModel');
+const categoryModel = require('../../models/finance/categoryModel');
 
 const getCategories = async (req, res, next) => {
     try {

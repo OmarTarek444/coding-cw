@@ -1,6 +1,6 @@
 const bcrypt = require('bcryptjs');
-const userModel = require('../models/userModel');
-const authLogModel = require('../models/authLogModel');
+const userModel = require('../../models/auth/userModel');
+const authLogModel = require('../../models/auth/authLogModel');
 
 const preferenceCookie = {
     httpOnly: true,

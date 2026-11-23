@@ -1,4 +1,4 @@
-const adminModel = require('../models/adminModel');
+const adminModel = require('../../models/admin/adminModel');
 
 const getUsers = async (req, res, next) => {
     try {

@@ -1,4 +1,4 @@
-const paymentPlanModel = require('../models/paymentPlanModel');
+const paymentPlanModel = require('../../models/marketplace/paymentPlanModel');
 
 const getActivePlans = async (req, res, next) => {
     try {

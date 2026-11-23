@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const transactionColumns = 'id, user_id, account_id, category_id, to_account_id, description, amount, type, ' +
     "date_format(transaction_date, '%Y-%m-%d') as transaction_date, notes";

@@ -1,8 +1,8 @@
 const express = require('express');
-const verifyToken = require('../middleware/verifyToken');
-const requireRole = require('../middleware/requireRole');
-const validateCategory = require('../middleware/validateCategory');
-const categoryController = require('../controllers/categoryController');
+const verifyToken = require('../../middleware/auth/verifyToken');
+const requireRole = require('../../middleware/auth/requireRole');
+const validateCategory = require('../../middleware/admin/validateCategory');
+const categoryController = require('../../controllers/finance/categoryController');
 
 const router = express.Router();
 

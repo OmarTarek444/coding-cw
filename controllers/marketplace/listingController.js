@@ -1,6 +1,6 @@
-const listingModel = require('../models/listingModel');
-const paymentPlanModel = require('../models/paymentPlanModel');
-const accountModel = require('../models/accountModel');
+const listingModel = require('../../models/marketplace/listingModel');
+const paymentPlanModel = require('../../models/marketplace/paymentPlanModel');
+const accountModel = require('../../models/finance/accountModel');
 
 const addPlans = async (listing) => {
     listing.plans = await listingModel.getListingPlans(listing.id);

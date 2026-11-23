@@ -1,5 +1,5 @@
-const sellerRequestModel = require('../models/sellerRequestModel');
-const userModel = require('../models/userModel');
+const sellerRequestModel = require('../../models/marketplace/sellerRequestModel');
+const userModel = require('../../models/auth/userModel');
 
 const createRequest = async (req, res, next) => {
     try {

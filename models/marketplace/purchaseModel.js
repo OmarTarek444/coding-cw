@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const purchaseColumns =
     'select pu.id, pu.listing_id, l.title, l.seller_id, s.name as seller_name, l.seller_account_id, ' +

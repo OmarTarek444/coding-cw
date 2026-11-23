@@ -1,4 +1,4 @@
-const savingsGoalModel = require('../models/savingsGoalModel');
+const savingsGoalModel = require('../../models/finance/savingsGoalModel');
 
 const addReached = (goal) => {
     goal.is_reached = Number(goal.remaining) <= 0;

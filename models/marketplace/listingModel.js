@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const listingColumns =
     'select l.id, l.seller_id, u.name as seller_name, l.seller_account_id, l.title, l.description, l.price, l.price * 100 as price_cents, l.status, l.created_at ' +    'from listings as l ' +

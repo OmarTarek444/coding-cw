@@ -1,5 +1,5 @@
-const accountModel = require('../models/accountModel');
-const transactionModel = require('../models/transactionModel');
+const accountModel = require('../../models/finance/accountModel');
+const transactionModel = require('../../models/finance/transactionModel');
 
 const addBalance = async (account, userID) => {
     const movements = await transactionModel.getAccountMovements(account.id, userID);

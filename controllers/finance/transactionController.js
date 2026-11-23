@@ -1,6 +1,6 @@
-const transactionModel = require('../models/transactionModel');
-const accountModel = require('../models/accountModel');
-const categoryModel = require('../models/categoryModel');
+const transactionModel = require('../../models/finance/transactionModel');
+const accountModel = require('../../models/finance/accountModel');
+const categoryModel = require('../../models/finance/categoryModel');
 
 const checkOwnership = async (body, userId) => {
     const account = await accountModel.getAccountById(body.account_id, userId);

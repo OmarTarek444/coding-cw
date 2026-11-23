@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const createLog = async (userID, email, event, status, ipAddress) => {
     await pool.query(

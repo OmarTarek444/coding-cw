@@ -1,4 +1,4 @@
-const transactionModel = require('../models/transactionModel');
+const transactionModel = require('../../models/finance/transactionModel');
 
 const getReport = async (req, res, next) => {
     try {

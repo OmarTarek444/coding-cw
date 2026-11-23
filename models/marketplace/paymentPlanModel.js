@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const planColumns = 'select id, name, months, status from payment_plans ';
 

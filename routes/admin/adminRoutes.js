@@ -1,11 +1,11 @@
 const express = require('express');
-const verifyToken = require('../middleware/verifyToken');
-const requireRole = require('../middleware/requireRole');
-const adminController = require('../controllers/adminController');
-const sellerRequestController = require('../controllers/sellerRequestController');
-const paymentPlanController = require('../controllers/paymentPlanController');
-const validatePlan = require('../middleware/validatePlan');
-const listingController = require('../controllers/listingController');
+const verifyToken = require('../../middleware/auth/verifyToken');
+const requireRole = require('../../middleware/auth/requireRole');
+const adminController = require('../../controllers/admin/adminController');
+const sellerRequestController = require('../../controllers/marketplace/sellerRequestController');
+const paymentPlanController = require('../../controllers/marketplace/paymentPlanController');
+const validatePlan = require('../../middleware/admin/validatePlan');
+const listingController = require('../../controllers/marketplace/listingController');
 
 const router = express.Router();
 

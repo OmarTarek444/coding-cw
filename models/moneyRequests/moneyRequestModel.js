@@ -1,4 +1,4 @@
-const { pool } = require('./db');
+const { pool } = require('../db');
 
 const requestColumns =
     'select r.id, r.from_user_id, f.name as from_name, r.to_user_id, t.name as to_name, ' +
