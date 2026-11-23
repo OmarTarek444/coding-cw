@@ -1,11 +1,11 @@
 const express = require('express');
 const verifyToken = require('../../middleware/auth/verifyToken');
 const requireRole = require('../../middleware/auth/requireRole');
-const adminController = require('../../controllers/admin/adminController');
-const sellerRequestController = require('../../controllers/marketplace/sellerRequestController');
-const paymentPlanController = require('../../controllers/marketplace/paymentPlanController');
+const validateCategory = require('../../middleware/admin/validateCategory');
 const validatePlan = require('../../middleware/admin/validatePlan');
-const listingController = require('../../controllers/marketplace/listingController');
+const adminController = require('../../controllers/admin/adminController');
+const categoryAdminController = require('../../controllers/admin/categoryAdminController');
+const marketplaceAdminController = require('../../controllers/admin/marketplaceAdminController');
 
 const router = express.Router();
 
@@ -16,14 +16,21 @@ router.get('/users', adminController.getUsers);
 router.delete('/users/:id', adminController.deleteUser);
 router.get('/logs', adminController.getLogs);
 router.get('/stats', adminController.getStats);
-router.get('/seller-requests', sellerRequestController.getAllRequests);
-router.put('/seller-requests/:id/approve', sellerRequestController.approveRequest);
-router.put('/seller-requests/:id/reject', sellerRequestController.rejectRequest);
-router.get('/payment-plans', paymentPlanController.getAllPlans);
-router.post('/payment-plans', validatePlan, paymentPlanController.createPlan);
-router.put('/payment-plans/:id', validatePlan, paymentPlanController.updatePlan);
-router.put('/payment-plans/:id/activate', paymentPlanController.activatePlan);
-router.put('/payment-plans/:id/deactivate', paymentPlanController.deactivatePlan);
-router.put('/listings/:id/remove', listingController.removeListing);
+
+router.post('/categories', validateCategory, categoryAdminController.createCategory);
+router.put('/categories/:id', validateCategory, categoryAdminController.updateCategory);
+router.delete('/categories/:id', categoryAdminController.deleteCategory);
+
+router.get('/seller-requests', marketplaceAdminController.getAllRequests);
+router.put('/seller-requests/:id/approve', marketplaceAdminController.approveRequest);
+router.put('/seller-requests/:id/reject', marketplaceAdminController.rejectRequest);
+
+router.get('/payment-plans', marketplaceAdminController.getAllPlans);
+router.post('/payment-plans', validatePlan, marketplaceAdminController.createPlan);
+router.put('/payment-plans/:id', validatePlan, marketplaceAdminController.updatePlan);
+router.put('/payment-plans/:id/activate', marketplaceAdminController.activatePlan);
+router.put('/payment-plans/:id/deactivate', marketplaceAdminController.deactivatePlan);
+
+router.put('/listings/:id/remove', marketplaceAdminController.removeListing);
 
 module.exports = router;

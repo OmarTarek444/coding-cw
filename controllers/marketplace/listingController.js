@@ -155,27 +155,5 @@ const deleteListing = async (req, res, next) => {
     }
 };
 
-const removeListing = async (req, res, next) => {
-    try {
-        const id = Number(req.params.id);
-        if (!Number.isInteger(id) || id <= 0) {
-            return res.status(400).json({ error: 'Invalid listing ID' });
-        }
 
-        const listing = await listingModel.getListingById(id);
-        if (!listing) {
-            return res.status(404).json({ error: 'Listing not found' });
-        }
-
-        if (listing.status !== 'available') {
-            return res.status(400).json({ error: 'Only available listings can be removed' });
-        }
-
-        await listingModel.updateStatus(id, 'removed');
-        res.status(200).json({ message: 'Listing removed' });
-    } catch (error) {
-        next(error);
-    }
-};
-
-module.exports = { getListings, getMyListings, getListing, createListing, updateListing, deleteListing, removeListing };
+module.exports = { getListings, getMyListings, getListing, createListing, updateListing, deleteListing };
