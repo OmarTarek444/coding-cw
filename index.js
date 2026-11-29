@@ -1,5 +1,6 @@
 const express = require('express');
 const cookieParser = require('cookie-parser');
+const cors = require('cors');
 const setEmptyBody = require('./middleware/common/setEmptyBody');
 const logRequest = require('./middleware/common/logRequest');
 const authRoutes = require('./routes/auth/authRoutes');
@@ -17,6 +18,12 @@ const purchaseRoutes = require('./routes/marketplace/purchaseRoutes');
 const adminRoutes = require('./routes/admin/adminRoutes');
 
 const app = express();
+
+app.use(cors({
+    origin: 'http://localhost:3000',
+    credentials: true
+}));
+app.use(express.static('public'));
 
 app.use(express.json({ inflate: false }));
 app.use(cookieParser());
