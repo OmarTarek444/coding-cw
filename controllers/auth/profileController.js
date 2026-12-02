@@ -61,34 +61,16 @@ const changePassword = async (req, res, next) => {
             return res.status(404).json({ error: 'User not found' });
         }
 
-        bcrypt.compare(req.body.current_password, user.password_hash, async (err, isMatch) => {
-            if (err) {
-                return next(err);
-            }
+        const isMatch = await bcrypt.compare(req.body.current_password, user.password_hash);
+        if (!isMatch) {
+            await authLogModel.createLog(user.id, user.email, 'password_change', 'failure', req.ip);
+            return res.status(400).json({ error: 'current_password is wrong' });
+        }
 
-            try {
-                if (!isMatch) {
-                    await authLogModel.createLog(user.id, user.email, 'password_change', 'failure', req.ip);
-                    return res.status(400).json({ error: 'current_password is wrong' });
-                }
-
-                bcrypt.hash(req.body.new_password, 10, async (hashErr, hashedPassword) => {
-                    if (hashErr) {
-                        return next(hashErr);
-                    }
-
-                    try {
-                        await userModel.updatePassword(user.id, hashedPassword);
-                        await authLogModel.createLog(user.id, user.email, 'password_change', 'success', req.ip);
-                        return res.status(200).json({ message: 'Password changed successfully' });
-                    } catch (error) {
-                        next(error);
-                    }
-                });
-            } catch (error) {
-                next(error);
-            }
-        });
+        const hashedPassword = await bcrypt.hash(req.body.new_password, 10);
+        await userModel.updatePassword(user.id, hashedPassword);
+        await authLogModel.createLog(user.id, user.email, 'password_change', 'success', req.ip);
+        return res.status(200).json({ message: 'Password changed successfully' });
     } catch (error) {
         next(error);
     }
