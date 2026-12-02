@@ -21,19 +21,10 @@ const signUp = async (req, res, next) => {
             return res.status(409).json({ error: 'Email already exists' });
         }
 
-        bcrypt.hash(password, 10, async (err, hashedPassword) => {
-            if (err) {
-                return next(err);
-            }
-
-            try {
-                const newId = await userModel.createUser(name, email, hashedPassword);
-                await authLogModel.createLog(newId, email, 'signup', 'success', req.ip);
-                return res.status(201).json({ message: 'User created successfully', userId: newId });
-            } catch (error) {
-                next(error);
-            }
-        });
+        const hashedPassword = await bcrypt.hash(password, 10);
+        const newId = await userModel.createUser(name, email, hashedPassword);
+        await authLogModel.createLog(newId, email, 'signup', 'success', req.ip);
+        return res.status(201).json({ message: 'User created successfully', userId: newId });
     } catch (error) {
         next(error);
     }
@@ -51,52 +42,43 @@ const login = async (req, res, next) => {
             return res.status(401).json({ error: 'Invalid credentials' });
         }
 
-        bcrypt.compare(password, user.password_hash, async (err, isMatch) => {
-            if (err) {
-                return next(err);
-            }
+        const isMatch = await bcrypt.compare(password, user.password_hash);
+        if (!isMatch) {
+            await authLogModel.createLog(user.id, cleanEmail, 'login', 'failure', req.ip);
+            return res.status(401).json({ error: 'Invalid credentials' });
+        }
 
-            try {
-                if (!isMatch) {
-                    await authLogModel.createLog(user.id, cleanEmail, 'login', 'failure', req.ip);
-                    return res.status(401).json({ error: 'Invalid credentials' });
-                }
+        let maxAge = 60 * 60 * 1000;
+        let expiresIn = process.env.JWT_EXPIRES_IN;
+        if (req.body.remember_me === true) {
+            maxAge = 7 * 24 * 60 * 60 * 1000;
+            expiresIn = '7d';
+        }
 
-                let maxAge = 60 * 60 * 1000;
-                let expiresIn = process.env.JWT_EXPIRES_IN;
-                if (req.body.remember_me === true) {
-                    maxAge = 7 * 24 * 60 * 60 * 1000;
-                    expiresIn = '7d';
-                }
+        const token = signToken(user.id, user.role, expiresIn);
+        res.cookie('token', token, {
+            httpOnly: true,
+            sameSite: 'strict',
+            secure: false,
+            maxAge: maxAge
+        });
 
-                const token = signToken(user.id, user.role, expiresIn);
-                res.cookie('token', token, {
-                    httpOnly: true,
-                    sameSite: 'strict',
-                    secure: false,
-                    maxAge: maxAge
-                });
+        let visits = Number(req.cookies.visits);
+        if (!Number.isInteger(visits) || visits < 0) {
+            visits = 0;
+        }
+        visits = visits + 1;
+        res.cookie('visits', visits, {
+            httpOnly: true,
+            sameSite: 'strict',
+            secure: false,
+            maxAge: 30 * 24 * 60 * 60 * 1000
+        });
 
-                let visits = Number(req.cookies.visits);
-                if (!Number.isInteger(visits) || visits < 0) {
-                    visits = 0;
-                }
-                visits = visits + 1;
-                res.cookie('visits', visits, {
-                    httpOnly: true,
-                    sameSite: 'strict',
-                    secure: false,
-                    maxAge: 30 * 24 * 60 * 60 * 1000
-                });
-
-                await authLogModel.createLog(user.id, cleanEmail, 'login', 'success', req.ip);
-                return res.status(200).json({
-                    message: 'Login successful',
-                    user: { id: user.id, name: user.name, email: user.email, role: user.role }
-                });
-            } catch (error) {
-                next(error);
-            }
+        await authLogModel.createLog(user.id, cleanEmail, 'login', 'success', req.ip);
+        return res.status(200).json({
+            message: 'Login successful',
+            user: { id: user.id, name: user.name, email: user.email, role: user.role }
         });
     } catch (error) {
         next(error);

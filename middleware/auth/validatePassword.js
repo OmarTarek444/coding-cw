@@ -1,5 +1,3 @@
-const bcrypt = require('bcryptjs');
-
 const passRegex = /^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$/;
 
 const validatePassword = (req, res, next) => {
@@ -14,7 +12,7 @@ const validatePassword = (req, res, next) => {
         return res.status(400).json({ error: 'new_password must be at least 8 characters long and contain at least one lowercase letter, one uppercase letter, one digit, and one special character' });
     }
 
-    if (bcrypt.truncates(newPassword)) {
+    if (newPassword.length > 72) {
         return res.status(400).json({ error: 'new_password is too long' });
     }
 
