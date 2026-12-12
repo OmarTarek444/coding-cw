@@ -45,6 +45,9 @@ const createGoal = async (req, res, next) => {
 
         res.status(201).json(addReached(goal));
     } catch (error) {
+        if (error.code === 'ER_DUP_ENTRY') {
+            return res.status(409).json({ error: 'You already have a goal with this name' });
+        }
         next(error);
     }
 };

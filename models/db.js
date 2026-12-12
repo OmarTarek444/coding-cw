@@ -95,6 +95,7 @@ const createSavingsGoalsTable = `create table if not exists savings_goals (
     name          varchar(100) not null,
     target_amount decimal(12,2) not null,
     saved         decimal(12,2) not null default 0,
+    unique (user_id, name),
     foreign key (user_id) references users(id) on delete cascade
 )`;
 
