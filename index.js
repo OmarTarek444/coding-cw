@@ -16,6 +16,7 @@ const paymentPlanRoutes = require('./routes/marketplace/paymentPlanRoutes');
 const listingRoutes = require('./routes/marketplace/listingRoutes');
 const purchaseRoutes = require('./routes/marketplace/purchaseRoutes');
 const adminRoutes = require('./routes/admin/adminRoutes');
+const countdownRoutes = require('./routes/countdown/countdownRoutes');
 
 const app = express();
 
@@ -42,6 +43,7 @@ app.use('/api/v1/payment-plans', paymentPlanRoutes);
 app.use('/api/v1/listings', listingRoutes);
 app.use('/api/v1/purchases', purchaseRoutes);
 app.use('/api/v1/admin', adminRoutes);
+app.use('/api/v1/countdown', countdownRoutes);
 
 app.use((err, req, res, next) => {
     console.error(err.message);
